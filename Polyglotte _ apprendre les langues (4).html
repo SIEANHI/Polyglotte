@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polyglotte : apprendre les langues</title>
+<meta name="claude:search" content="Un site animé pour débuter en langues. On choisit une langue parmi huit, on écoute les mots et on répond à un quiz gamifié avec score et vies. Grandes salutations en mouvement et couleurs vives.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0ff;--fg:#17124a;--card:#fff;--a:#4b36ff;--pop:#ffcf24;--ok:#12a66a;--no:#e5484d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#120e33;--fg:#f1efff;--card:#221c55;--a:#9a8cff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120e33;--fg:#f1efff;--card:#221c55;--a:#9a8cff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.5 Figtree,sans-serif;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:24px 18px 60px}
+h1,h2,.hello,.word{font-family:Unbounded,sans-serif}
+.hello{font-size:clamp(3rem,15vw,8rem);font-weight:800;color:var(--a);min-height:1.5em;white-space:nowrap}
+.hello span{display:inline-block;animation:in .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes in{from{opacity:0;transform:translateY(.7em) rotate(20deg) scale(.3)}}
+h1{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:500}
+.band{overflow:hidden;background:var(--pop);color:#17124a;transform:rotate(-2deg) scale(1.03);padding:10px 0;margin:24px 0;white-space:nowrap}
+.band div{display:inline-block;animation:run 22s linear infinite;font:800 1.2rem Unbounded,sans-serif}
+@keyframes run{to{transform:translateX(-50%)}}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 28px}
+button{font:700 1rem Figtree,sans-serif;color:var(--fg);background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px;cursor:pointer;transition:transform .25s cubic-bezier(.2,2,.4,1),border-color .2s}
+button:hover{transform:translateY(-4px) rotate(-2deg)}
+button:focus-visible{outline:3px solid var(--pop)}
+button[aria-pressed=true]{border-color:var(--a)}
+.game{background:var(--card);border-radius:28px;padding:22px;text-align:center}
+.bar{height:12px;background:var(--bg);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .6s cubic-bezier(.2,1.6,.4,1)}
+.stat{display:flex;justify-content:space-between;margin:10px 0;font-weight:700}
+.emoji{font-size:4.5rem;animation:in .5s both}
+.word{font-size:1.3rem;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{background:var(--bg);font-size:1.25rem}
+.opts .ok{background:var(--ok);color:#fff;animation:pop .5s}
+.opts .no{background:var(--no);color:#fff;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.conf{position:fixed;top:-12px;width:10px;height:16px;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font:800 1.1rem Unbounded,sans-serif}
+nav a{font:700 1rem Figtree,sans-serif;background:var(--a);color:var(--bg);padding:10px 18px;border-radius:99px;text-decoration:none}
+.top{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:center}
+.top p{margin-top:10px;max-width:42ch}
+.hello{font-size:clamp(2.4rem,9vw,4.5rem)}
+.guide{text-align:center}
+.say{background:var(--card);border-radius:18px;padding:8px 12px;font-weight:700;min-height:3.6em;display:grid;place-items:center}
+#bot{width:170px;max-width:100%;overflow:visible;animation:float 3s ease-in-out infinite}
+#bot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#bot .arm{transition:transform .4s cubic-bezier(.2,2,.4,1)}
+#bot .l{transform-origin:52px 112px}#bot .r{transform-origin:148px 112px;animation:wave 1s ease-in-out 3}
+#bot.happy{animation:jump .5s 2}
+#bot.happy .l{transform:rotate(110deg)}#bot.happy .r{transform:rotate(-110deg);animation:none}
+#bot.sad{animation:shake .4s 2}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes blink{95%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(-130deg)}}
+@keyframes jump{50%{transform:translateY(-30px)}}
+@media(max-width:560px){.top{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.plan{background:var(--card);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;border:3px solid transparent}
+.plan b{font:800 1.3rem Unbounded,sans-serif}.plan p{flex:1}
+.plan button{background:var(--bg)}
+.plan.star{border-color:var(--pop)}
+.plan.on{border-color:var(--ok);animation:pop .5s}
+.box{background:var(--card);border-radius:24px;padding:20px;display:grid;gap:12px;margin-top:12px}
+.box label{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--a);border-radius:12px;padding:8px 12px}
+#intro{position:fixed;inset:0;z-index:20;background:#4b36ff;color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;overflow:hidden;transition:clip-path .8s cubic-bezier(.7,0,.2,1);clip-path:circle(150%)}
+#intro.off{clip-path:circle(0);pointer-events:none;visibility:hidden;transition:clip-path .8s,visibility 0s .8s}
+#intro strong{font:800 clamp(2.2rem,11vw,5rem) Unbounded,sans-serif;animation:in .9s .4s cubic-bezier(.2,1.6,.4,1) both;z-index:1}
+#intro p,#intro button{animation:in .7s 1.1s both;z-index:1}
+#intro button{color:#17124a;background:#ffcf24;padding:14px 34px}
+#intro i{position:absolute;width:60vmax;height:60vmax;border-radius:42%;border:3px solid #ffcf24;top:calc(50% - 30vmax);left:calc(50% - 30vmax);animation:spin 9s linear infinite}
+#intro i+i{animation-duration:13s;border-color:#8b7dff}#intro i+i+i{animation-duration:17s;border-color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+#path{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 30px}
+#path button{border:3px solid var(--a);min-height:80px}
+#path button[aria-pressed=true]{background:var(--pop);color:#17124a}
+#tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+#tabs button{border-radius:12px;padding:10px 2px;font-size:.85rem}
+#tabs button[aria-pressed=true]{background:var(--pop);color:#17124a;border-color:transparent}
+main{padding-bottom:110px}main [hidden]{display:none!important}nav a{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro"><i></i><i></i><i></i><strong>Polyglotte</strong><p>Le monde parle. À toi !</p><button id="go">Entrer</button></div>
+<main>
+<nav><span>Polyglotte</span><button id="voix" aria-pressed="true">🔊 Voix activée</button><a href="#compte">Mon compte</a></nav>
+<header class="top">
+<div><div class="hello" id="hello" aria-hidden="true"></div>
+<h1>Apprends une langue, un mot après l’autre.</h1>
+<p>Des leçons courtes, à écouter et à pratiquer. Polo t’accompagne à chaque réponse.</p></div>
+<div class="guide"><div class="say" id="say" aria-live="polite">Salut, moi c’est Polo !</div>
+<svg id="bot" viewBox="0 0 200 220" role="img" aria-label="Polo, le bonhomme guide">
+<g stroke="#17124a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 175v30H66M120 175v30h14" fill="none" stroke="#8b7dff" stroke-width="12"/>
+<path class="arm l" d="M52 112L22 148" stroke="#8b7dff" stroke-width="13"/><path class="arm r" d="M148 112l30 36" stroke="#8b7dff" stroke-width="13"/>
+<rect x="48" y="30" width="104" height="150" rx="52" fill="#8b7dff"/>
+<path d="M55 58Q62 14 108 18q34 4 40 38z" fill="#ffcf24"/>
+<g class="eye"><circle cx="80" cy="88" r="15" fill="#fff"/><circle cx="120" cy="88" r="15" fill="#fff"/><circle cx="83" cy="90" r="5" fill="#17124a"/><circle cx="117" cy="90" r="5" fill="#17124a"/></g>
+<path id="mouth" d="M80 122q20 20 40 0" fill="none"/></g></svg></div>
+</header>
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+<h2 id="cours">Choisis ta langue</h2>
+<div class="langs" id="langs"></div>
+<h2>Catégories</h2>
+<p id="serie"></p>
+<div id="path"></div>
+<h2>1. Apprends</h2>
+<p>Touche une carte pour écouter, puis répète à voix haute.</p>
+<div class="langs" id="mots"></div>
+<h2>2. Entraîne-toi</h2>
+<section class="game" style="margin-top:12px">
+<div class="bar"><i id="bar"></i></div>
+<div class="stat"><span id="xp"></span><span id="lives"></span></div>
+<div id="play" aria-live="polite"></div>
+</section>
+<h2 id="abos" style="margin-top:36px">Nos abonnements</h2>
+<div class="plans">
+<div class="plan"><h3>Découverte</h3><b>0 €</b><p>Les leçons de base et les quiz.</p><button data-p="Découverte">Choisir Découverte</button></div>
+<div class="plan star"><h3>Premium</h3><b>7,99 € / mois</b><p>Vies illimitées, toutes les leçons, sans publicité.</p><button data-p="Premium">Choisir Premium</button></div>
+<div class="plan"><h3>Famille</h3><b>11,99 € / mois</b><p>Premium pour 6 personnes.</p><button data-p="Famille">Choisir Famille</button></div>
+</div>
+<p id="choix" aria-live="polite">Démonstration : aucun paiement n’est demandé.</p>
+<h2 id="compte" style="margin-top:36px">Mon compte</h2>
+<div class="box">
+<p id="qui"></p>
+<label>Pseudo <input id="pseudo" maxlength="20" autocomplete="off"></label>
+<button id="creer">Enregistrer le profil</button>
+<small>Profil de démonstration, gardé uniquement dans ce navigateur. Aucun mot de passe.</small>
+</div>
+<h2 id="param" style="margin-top:28px">Paramètres</h2>
+<div class="box">
+<label>Thème <select id="theme"><option value="">Automatique</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
+<label>Vitesse de la voix <select id="vitesse"><option value="0.7">Lente</option><option value="1">Normale</option><option value="1.3">Rapide</option></select></label>
+<button id="raz">Effacer mon profil et mes XP</button>
+</div>
+</main>
+<div id="tabs"></div>
+<script>
+const M=[["👋","Bonjour"],["🙏","Merci"],["💧","Eau"],["🐱","Chat"],["🏠","Maison"],["🍞","Pain"]];
+const L=[
+["🇬🇧 Anglais","en-GB","Hello|Thank you|Water|Cat|House|Bread"],
+["🇪🇸 Espagnol","es-ES","Hola|Gracias|Agua|Gato|Casa|Pan"],
+["🇩🇪 Allemand","de-DE","Hallo|Danke|Wasser|Katze|Haus|Brot"],
+["🇮🇹 Italien","it-IT","Ciao|Grazie|Acqua|Gatto|Casa|Pane"],
+["🇵🇹 Portugais","pt-PT","Olá|Obrigado|Água|Gato|Casa|Pão"],
+["🇯🇵 Japonais","ja-JP","こんにちは|ありがとう|みず|ねこ|いえ|パン"],
+["🇨🇳 Chinois","zh-CN","你好|谢谢|水|猫|房子|面包"],
+["🇸🇦 Arabe","ar-SA","مرحبا|شكرا|ماء|قط|بيت|خبز"]];
+const $=id=>document.getElementById(id),mix=a=>a.slice().sort(()=>Math.random()-.5);
+let lang=0,order,i,xp,lives,timer,unit=0;
+const U=[["👋 Les bases",[0,1,2,3,4,5]],["💬 Les phrases",[6,7,8,9]],["🍎 Nourriture",[10,11,12,13]],["🐶 Animaux",[14,15,16,17]],["✈️ Voyage",[18,19,20,21]],["🏆 Révision",[...Array(22).keys()]]];
+function parcours(){const box=$("path");box.textContent="";
+U.forEach((u,k)=>{const b=btn(u[0]+((P.fait||{})[lang+"-"+k]?" ✅":""),()=>{clearTimeout(timer);hush();unit=k;start(lang);tab(1)});b.setAttribute("aria-pressed",k===unit);box.append(b)});
+$("serie").textContent="🔥 Série : "+(P.serie||0)+" jour(s)"}
+function gagne(){P.fait=P.fait||{};P.fait[lang+"-"+unit]=1;
+const d=new Date(),auj=d.toDateString();d.setDate(d.getDate()-1);
+if(P.dernier!==auj){P.serie=P.dernier===d.toDateString()?(P.serie||0)+1:1;P.dernier=auj}save()}
+const G=["Hello","Hola","Ciao","Hallo","Olá","Salut","你好","مرحبا"];let g=0;
+function hello(){const w=G[g++%G.length],h=$("hello");h.textContent="";
+const parts=/[\u0600-\u06ff]/.test(w)?[w]:[...w];
+parts.forEach((c,k)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=k*60+"ms";h.append(s)})}
+hello();setInterval(hello,2200);
+$("band").textContent=(G.join("  ✦  ")+"  ✦  ").repeat(4);
+function mood(c,t){const b=$("bot");b.setAttribute("class","");void b.getBoundingClientRect();b.setAttribute("class",c);$("say").textContent=t;$("mouth").setAttribute("d",c==="sad"?"M80 132q20 -18 40 0":"M80 122q20 20 40 0");hush();if(c)say(t,"fr-FR")}
+let voix=true,P={pseudo:"",xp:0,voix:true,theme:"",vitesse:"1"};
+try{Object.assign(P,JSON.parse(localStorage.getItem("polyglotte")))}catch(e){}
+function save(){try{localStorage.setItem("polyglotte",JSON.stringify(P))}catch(e){}ui()}
+function ui(){voix=P.voix;const b=$("voix");b.setAttribute("aria-pressed",voix);b.textContent=voix?"🔊 Voix activée":"🔇 Voix coupée";
+$("qui").textContent=(P.pseudo?"Bonjour "+P.pseudo+" ! ":"Pas encore de profil. ")+"Total : "+P.xp+" XP";
+$("theme").value=P.theme;parcours();$("vitesse").value=P.vitesse;
+if(P.theme)document.documentElement.dataset.theme=P.theme;else delete document.documentElement.dataset.theme}
+const PH=[["🪪","Je m’appelle…"],["🙂","Comment ça va ?"],["🤲","S’il te plaît"],["🚪","Au revoir"]];
+const PT=["My name is…|How are you?|Please|Goodbye","Me llamo…|¿Cómo estás?|Por favor|Adiós","Ich heiße…|Wie geht es dir?|Bitte|Auf Wiedersehen","Mi chiamo…|Come stai?|Per favore|Arrivederci","Chamo-me…|Como estás?|Por favor|Adeus","私の名前は…です|お元気ですか|お願いします|さようなら","我叫…|你好吗？|请|再见","اسمي…|كيف حالك؟|من فضلك|مع السلامة"];
+PH.push(["🍎","Pomme"],["🥛","Lait"],["🍚","Riz"],["🧀","Fromage"],["🐶","Chien"],["🐦","Oiseau"],["🐟","Poisson"],["🐴","Cheval"],["🚆","Train"],["✈️","Avion"],["🏨","Hôtel"],["🏖️","Plage"]);
+["Apple|Milk|Rice|Cheese|Dog|Bird|Fish|Horse|Train|Plane|Hotel|Beach","Manzana|Leche|Arroz|Queso|Perro|Pájaro|Pez|Caballo|Tren|Avión|Hotel|Playa","Apfel|Milch|Reis|Käse|Hund|Vogel|Fisch|Pferd|Zug|Flugzeug|Hotel|Strand","Mela|Latte|Riso|Formaggio|Cane|Uccello|Pesce|Cavallo|Treno|Aereo|Albergo|Spiaggia","Maçã|Leite|Arroz|Queijo|Cão|Pássaro|Peixe|Cavalo|Comboio|Avião|Hotel|Praia","りんご|ぎゅうにゅう|ごはん|チーズ|いぬ|とり|さかな|うま|でんしゃ|ひこうき|ホテル|はまべ","苹果|牛奶|米饭|奶酪|狗|鸟|鱼|马|火车|飞机|酒店|海滩","تفاحة|حليب|أرز|جبن|كلب|طائر|سمكة|حصان|قطار|طائرة|فندق|شاطئ"].forEach((s,k)=>PT[k]+="|"+s);
+function lecon(){const box=$("mots");box.textContent="";const t=(L[lang][2]+"|"+PT[lang]).split("|");
+U[unit][1].forEach(k=>{const m=M.concat(PH)[k],b=btn("",()=>{hush();say(t[k])});b.innerHTML=m[0]+"<br>"+t[k]+"<br><small>"+m[1]+"</small>";box.append(b)})}
+function say(t,l){if(!voix)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=l||L[lang][1];u.rate=+P.vitesse;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function start(n){lang=n;lecon();parcours();order=mix(U[unit][1]);i=0;xp=0;lives=3;
+[...$("langs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===n));show()}
+function hud(){$("xp").textContent="⭐ "+xp+" XP";$("lives").textContent="❤️".repeat(lives)||"💔";$("bar").style.width=i/order.length*100+"%"}
+function btn(t,fn){const b=document.createElement("button");b.textContent=t;b.onclick=()=>fn(b);return b}
+function show(){hud();const p=$("play");p.textContent="";
+if(!lives||i===order.length){mood(lives?"happy":"sad",lives?"Bravo, tu as tout réussi !":"Pas grave, on recommence.");const h=document.createElement("p");h.className="word";h.textContent=lives?"Leçon réussie ! 🎉":"Plus de vies, réessaie !";p.append(h,btn("Recommencer",()=>start(lang)));if(lives){party();gagne()}return}
+mood("","À toi de jouer !");const k=order[i],A=M.concat(PH),words=(L[lang][2]+"|"+PT[lang]).split("|"),good=words[k];
+p.innerHTML='<div class="emoji">'+A[k][0]+'</div><p class="word">Comment dit-on « '+A[k][1]+' » ?</p><div class="opts"></div>';
+const ask=()=>say("Comment dit-on "+A[k][1]+" ?","fr-FR");ask();
+const re=btn("🔊 Réécouter la question",()=>{hush();ask()});re.style.marginTop="12px";p.append(re);
+const opts=p.querySelector(".opts");
+mix([good,...mix(words.filter(w=>w!==good)).slice(0,3)]).forEach(w=>opts.append(btn(w,b=>{
+[...opts.children].forEach(x=>{x.disabled=true;if(x.textContent===good)x.classList.add("ok")});
+if(w===good){xp+=10;i++;P.xp+=10;save();mood("happy","Super, bonne réponse !")}else{b.classList.add("no");lives--;order.push(order.splice(i,1)[0]);mood("sad","Presque ! Regarde la verte.")}
+say(good);hud();clearTimeout(timer);timer=setTimeout(show,1300)})))}
+function party(){for(let k=0;k<60;k++){const c=document.createElement("i");c.className="conf";c.style.cssText="left:"+Math.random()*100+"vw;background:"+["#4b36ff","#ffcf24","#12a66a","#e5484d"][k%4]+";animation-delay:"+Math.random()*.6+"s";document.body.append(c);setTimeout(()=>c.remove(),2400)}}
+L.forEach((l,n)=>$("langs").append(btn(l[0],()=>{clearTimeout(timer);unit=0;start(n)})));
+$("voix").onclick=()=>{P.voix=!P.voix;hush();save()};
+$("creer").onclick=()=>{P.pseudo=$("pseudo").value.trim();save();if(P.pseudo)mood("happy","Bienvenue "+P.pseudo+" !")};
+$("theme").onchange=e=>{P.theme=e.target.value;save()};
+$("vitesse").onchange=e=>{P.vitesse=e.target.value;save()};
+let sur=false;$("raz").onclick=e=>{if(!sur){sur=true;e.target.textContent="Toucher encore pour confirmer";return}sur=false;e.target.textContent="Effacer mon profil et mes XP";P.pseudo="";P.xp=0;P.fait={};P.serie=0;P.dernier="";$("pseudo").value="";save()};
+$("pseudo").value=P.pseudo;ui();
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".plan").forEach(x=>x.classList.toggle("on",x.contains(b)));$("choix").textContent="Formule "+b.dataset.p+" sélectionnée (démonstration, aucun paiement).";mood("happy","Bon choix !")});
+start(0);
+let page=0;const pages=[...document.querySelector("main").children].map(e=>{if(e.tagName==="NAV")return[e,-1];if(e.textContent==="1. Apprends")page=1;if(e.id==="abos")page=2;if(e.id==="compte")page=3;return[e,page]});
+function tab(n){pages.forEach(([e,p])=>e.hidden=p>=0&&p!==n);[...$("tabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===n));scrollTo(0,0)}
+["🏠 Accueil","📖 Leçon","⭐ Premium","👤 Compte"].forEach((t,n)=>$("tabs").append(btn(t,()=>{hush();tab(n)})));
+tab(0);
+$("go").onclick=()=>{$("intro").classList.add("off");hush();mood("happy","Salut, moi c’est Polo !")};
+</script>
+</body>
+</html>
